@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen 💍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --reze-purple: #24243e;
+            --reze-pink: #ff00cc;
+            --reze-blue: #3333ff;
+            --soft-white: #fff9fb;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- ENVELOPE STYLES --- */
+        #envelope-wrapper {
+            position: fixed;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 1s ease-in-out;
+        }
+
+        .envelope {
+            position: relative;
+            width: 200px;
+            height: 150px;
+            background: #ffb7c5;
+            box-shadow: 0 0 20px var(--reze-pink);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .envelope:hover { transform: scale(1.1); }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 2;
+            border-top: 75px solid #ff99ac;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            transform-origin: top;
+            transition: all 0.5s 0.3s;
+        }
+
+        .opened .envelope::before { transform: rotateX(180deg); z-index: 0; }
+        .hidden { opacity: 0; pointer-events: none; transform: translateY(-100px); }
+
+        /* --- MAIN CONTENT --- */
+        #main-site {
+            opacity: 0;
+            transition: opacity 2s ease;
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            display: none;
+        }
+
+        .visible { opacity: 1 !important; display: block !important; }
+
+        .letter-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--reze-pink);
+            text-align: center;
+            font-size: 3rem;
+            text-shadow: 0 0 10px var(--reze-pink);
+        }
+
+        .letter-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            white-space: pre-line;
+            font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+        }
+
+        .signature {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--reze-pink);
+            margin-top: 30px;
+        }
+
+        /* --- SECRET PHOTO --- */
+        #secret-photo {
+            display: none;
+            margin-top: 20px;
+            text-align: center;
+            animation: fadeIn 1s;
+        }
+
+        #secret-photo img {
+            max-width: 100%;
+            border-radius: 15px;
+            border: 3px solid var(--reze-pink);
+            box-shadow: 0 0 20px var(--reze-pink);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .particle {
+            position: fixed;
+            background: var(--reze-pink);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="envelope-wrapper" onclick="openLetter()">
+        <div class="envelope"></div>
+        <p style="color: white; margin-top: 20px; font-weight: bold;">Tap to open my heart... ✨</p>
+    </div>
+
+    <div id="main-site">
+        <div class="letter-card">
+            <h1>To My Queen, My Hinata...</h1>
+            <p style="text-align: center; color: var(--reze-pink); letter-spacing: 2px;">03 • 11 • 2024</p>
+            
+            <div class="letter-content">
+my dearest Mrs M 🥺❤️💍🦢🦋
+
+from the moment I noticed the girl named "Hinata" I had no idea I was looking at the woman who would change my life forever. what started as simple msgs between two people who had chemistry became the safest place my heart has ever known🥺🫶🏼
+
+since the day we made it official on 3 November 2024, you have been more than just my girlfriend, you became my peace, my best friend,my home and the love I once prayed for without even realizing it.♡
+
+we have crossed distance, faced ups and downs, shared laughter, wiped each other's tears and created memories that still replay in my mind like my favorite movie. from our shy first meeting to our late night talks, our adventures,the games we played, the walks we took and the quiet moments where nothing else mattered but us , every single second with you is a chapter I would relive a infinity times
+
+you have seen me at my strongest and at my most vulnerable, yet you never let go of my hand, your patience, your effort, your sacrifices and the you continue to choose me remind me every day how blessed I am to call mine🥺❤️😭
+
+thank you for loving me loudly, for believing in us, for travelling miles just to be in my arms and for standing besides me even when life wasn't easy. what we have is not ordinary but it is rare, it is real and it is ours
+
+on this Valentine's day I don't just celebrate our love.....I celebrate you. the women who walked into my life and made it brighter, softer and more meaningful 
+
+I promise to keep choosing you, to keep growing with and to keep building the beautiful story that is only just beginning
+            </div>
+
+            <div class="signature">
+                forever yoursss<br>
+                Mr M 🥺❤️<span id="ring-trigger" style="cursor: pointer;">💍</span>🦢🫶🏼
+            </div>
+
+            <div id="secret-photo">
+                <p style="color: var(--reze-pink); font-style: italic;">Our beautiful memory... ✨</p>
+                <img src="us.jpg" alt="Our Memory">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openLetter() {
+            const wrapper = document.getElementById('envelope-wrapper');
+            wrapper.classList.add('opened');
+            
+            setTimeout(() => {
+                wrapper.classList.add('hidden');
+                const main = document.getElementById('main-site');
+                main.classList.add('visible');
+                document.body.style.overflowY = "auto";
+            }, 1000);
+        }
+
+        // Secret Photo Logic
+        document.getElementById('ring-trigger').addEventListener('click', function() {
+            const photoDiv = document.getElementById('secret-photo');
+            photoDiv.style.display = (photoDiv.style.display === 'block') ? 'none' : 'block';
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        });
+
+        // Reze Sparks (Floating embers)
+        function createParticle() {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 5 + 2 + 'px';
+            p.style.width = size;
+            p.style.height = size;
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.top = '100vh';
+            p.style.boxShadow = `0 0 10px var(--reze-pink)`;
+            document.body.appendChild(p);
+
+            const duration = Math.random() * 3000 + 2000;
+            p.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(-100vh) rotate(360deg)`, opacity: 0 }
+            ], { duration: duration });
+
+            setTimeout(() => p.remove(), duration);
+        }
+        setInterval(createParticle, 200);
+    </script>
+</body>
+</html>
